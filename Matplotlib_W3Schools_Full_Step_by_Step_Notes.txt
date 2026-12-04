@@ -1,0 +1,1681 @@
+MATPLOTLIB - FULL BEGINNER NOTES
+
+
+==================================================
+01. WHAT IS MATPLOTLIB?
+==================================================
+
+Matplotlib is a Python library used for creating visualizations
+such as line charts, bar charts, scatter plots, histograms, pie
+charts, box plots, and more.
+
+Why use Matplotlib?
+- Visualize data
+- Understand patterns and trends
+- Compare values
+- Present data clearly
+- Create charts for Data Science and Machine Learning
+- Customize titles, labels, legends, colors, sizes, and grids
+
+Common import:
+import matplotlib.pyplot as plt
+
+plt is the conventional short name for matplotlib.pyplot.
+
+==================================================
+02. INSTALL MATPLOTLIB
+==================================================
+
+Windows CMD:
+
+pip install matplotlib
+
+Alternative:
+
+py -m pip install matplotlib
+
+Test installation:
+
+python -c "import matplotlib; print(matplotlib.__version__)"
+
+==================================================
+03. FIRST MATPLOTLIB PROGRAM
+==================================================
+
+PROGRAM:
+
+import matplotlib.pyplot as plt
+
+x = [1, 2, 3, 4]
+y = [10, 20, 30, 40]
+
+plt.plot(x, y)
+plt.show()
+
+STEP BY STEP:
+
+1. import matplotlib.pyplot as plt
+   Imports the pyplot module.
+
+2. x = [1, 2, 3, 4]
+   Creates the x-axis values.
+
+3. y = [10, 20, 30, 40]
+   Creates the y-axis values.
+
+4. plt.plot(x, y)
+   Creates a line plot using x and y.
+
+5. plt.show()
+   Displays the chart.
+
+The first x value 1 is paired with the first y value 10.
+The second x value 2 is paired with 20, and so on.
+
+==================================================
+04. PYPLOT
+==================================================
+
+pyplot provides functions for creating and controlling charts.
+
+Example:
+
+import matplotlib.pyplot as plt
+
+plt.plot([1, 2, 3], [2, 4, 6])
+plt.show()
+
+plot() creates the chart.
+show() displays it.
+
+==================================================
+05. PLOT A LINE
+==================================================
+
+PROGRAM:
+
+import matplotlib.pyplot as plt
+
+x = [1, 2, 3, 4]
+y = [2, 4, 6, 8]
+
+plt.plot(x, y)
+plt.show()
+
+The points are:
+
+(1,2)
+(2,4)
+(3,6)
+(4,8)
+
+Matplotlib connects these points with lines.
+
+==================================================
+06. ADD MARKERS
+==================================================
+
+Markers show individual data points.
+
+PROGRAM:
+
+import matplotlib.pyplot as plt
+
+x = [1, 2, 3, 4]
+y = [2, 4, 6, 8]
+
+plt.plot(x, y, marker="o")
+plt.show()
+
+marker="o" displays circular markers.
+
+Common markers:
+
+'o'  circle
+'*'  star
+'.'  point
+'x'  x
+'+'  plus
+'s'  square
+'^'  triangle up
+'D'  diamond
+
+==================================================
+07. FORMAT STRINGS
+==================================================
+
+Matplotlib supports a short format string for line style,
+marker, and color.
+
+PROGRAM:
+
+import matplotlib.pyplot as plt
+
+y = [10, 20, 30, 40]
+
+plt.plot(y, "o--")
+plt.show()
+
+Meaning:
+
+o -> circle marker
+-- -> dashed line
+
+Another example:
+
+plt.plot(y, "x:")
+plt.show()
+
+x -> x marker
+: -> dotted line
+
+==================================================
+08. MARKER SIZE
+==================================================
+
+Use markersize or ms.
+
+PROGRAM:
+
+plt.plot([1, 2, 3], [2, 4, 6], marker="o", ms=12)
+plt.show()
+
+ms=12 makes the marker larger.
+
+==================================================
+09. MARKER EDGE COLOR
+==================================================
+
+Use markeredgecolor or mec.
+
+PROGRAM:
+
+plt.plot(
+    [1, 2, 3],
+    [2, 4, 6],
+    marker="o",
+    mec="black"
+)
+
+plt.show()
+
+mec controls the marker edge color.
+
+==================================================
+10. MARKER FACE COLOR
+==================================================
+
+Use markerfacecolor or mfc.
+
+PROGRAM:
+
+plt.plot(
+    [1, 2, 3],
+    [2, 4, 6],
+    marker="o",
+    mfc="white"
+)
+
+plt.show()
+
+mfc controls the inside/face of the marker.
+
+==================================================
+11. LINE STYLE
+==================================================
+
+Use linestyle or ls.
+
+Examples:
+
+plt.plot(x, y, linestyle="solid")
+plt.plot(x, y, linestyle="dashed")
+plt.plot(x, y, linestyle="dotted")
+plt.plot(x, y, linestyle="dashdot")
+
+Short forms:
+
+-  solid
+-- dashed
+:  dotted
+-. dash-dot
+
+==================================================
+12. LINE COLOR
+==================================================
+
+Use color or c.
+
+PROGRAM:
+
+plt.plot(
+    [1, 2, 3, 4],
+    [10, 20, 30, 40],
+    color="green"
+)
+
+plt.show()
+
+You can use named colors or hexadecimal colors.
+
+==================================================
+13. LINE WIDTH
+==================================================
+
+Use linewidth or lw.
+
+PROGRAM:
+
+plt.plot(
+    [1, 2, 3],
+    [2, 4, 6],
+    linewidth=5
+)
+
+plt.show()
+
+Larger linewidth means a thicker line.
+
+==================================================
+14. MULTIPLE LINES
+==================================================
+
+PROGRAM:
+
+import matplotlib.pyplot as plt
+
+x = [1, 2, 3, 4]
+
+y1 = [10, 20, 30, 40]
+y2 = [5, 15, 25, 35]
+
+plt.plot(x, y1)
+plt.plot(x, y2)
+
+plt.show()
+
+Two lines are displayed on the same axes.
+
+==================================================
+15. LABELS
+==================================================
+
+Use:
+
+plt.xlabel()
+plt.ylabel()
+
+PROGRAM:
+
+import matplotlib.pyplot as plt
+
+x = [1, 2, 3, 4]
+y = [10, 20, 30, 40]
+
+plt.plot(x, y)
+
+plt.xlabel("Time")
+plt.ylabel("Value")
+
+plt.show()
+
+xlabel() labels the x-axis.
+ylabel() labels the y-axis.
+
+==================================================
+16. TITLE
+==================================================
+
+Use plt.title().
+
+PROGRAM:
+
+plt.plot([1, 2, 3], [10, 20, 30])
+
+plt.title("Sales Data")
+plt.xlabel("Month")
+plt.ylabel("Sales")
+
+plt.show()
+
+title() adds the chart title.
+
+==================================================
+17. SET TITLE POSITION
+==================================================
+
+The loc argument controls title position.
+
+PROGRAM:
+
+plt.title("Sales Data", loc="left")
+
+Possible positions:
+
+left
+center
+right
+
+==================================================
+18. GRID
+==================================================
+
+Use plt.grid().
+
+PROGRAM:
+
+plt.plot([1, 2, 3], [10, 20, 30])
+
+plt.grid()
+
+plt.show()
+
+Grid lines make it easier to read values.
+
+==================================================
+19. CUSTOMIZE GRID
+==================================================
+
+PROGRAM:
+
+plt.grid(
+    color="gray",
+    linestyle="--",
+    linewidth=0.5
+)
+
+This controls:
+
+color -> grid color
+linestyle -> grid pattern
+linewidth -> grid thickness
+
+==================================================
+20. DISPLAY ONLY X OR Y GRID
+==================================================
+
+X-axis grid:
+
+plt.grid(axis="x")
+
+Y-axis grid:
+
+plt.grid(axis="y")
+
+Both:
+
+plt.grid()
+
+==================================================
+21. SUBPLOTS
+==================================================
+
+Subplots allow multiple charts in one figure.
+
+PROGRAM:
+
+import matplotlib.pyplot as plt
+
+plt.subplot(1, 2, 1)
+plt.plot([1, 2, 3], [10, 20, 30])
+plt.title("Chart 1")
+
+plt.subplot(1, 2, 2)
+plt.plot([1, 2, 3], [30, 20, 10])
+plt.title("Chart 2")
+
+plt.show()
+
+STEP BY STEP:
+
+subplot(rows, columns, position)
+
+subplot(1, 2, 1)
+-> 1 row, 2 columns, first position
+
+subplot(1, 2, 2)
+-> 1 row, 2 columns, second position
+
+==================================================
+22. SUBPLOT WITH 2 ROWS
+==================================================
+
+plt.subplot(2, 1, 1)
+plt.plot([1, 2, 3], [1, 2, 3])
+
+plt.subplot(2, 1, 2)
+plt.plot([1, 2, 3], [3, 2, 1])
+
+plt.show()
+
+Meaning:
+
+2 rows
+1 column
+chart 1 at top
+chart 2 at bottom
+
+==================================================
+23. SCATTER PLOT
+==================================================
+
+A scatter plot displays individual data points.
+
+PROGRAM:
+
+import matplotlib.pyplot as plt
+
+x = [1, 2, 3, 4, 5]
+y = [2, 5, 3, 8, 4]
+
+plt.scatter(x, y)
+
+plt.show()
+
+Each x-y pair becomes a point.
+
+Useful for finding relationships between two variables.
+
+==================================================
+24. SCATTER COLORS
+==================================================
+
+PROGRAM:
+
+plt.scatter(
+    x,
+    y,
+    color="red"
+)
+
+plt.show()
+
+==================================================
+25. SCATTER SIZE
+==================================================
+
+Use s.
+
+PROGRAM:
+
+plt.scatter(
+    x,
+    y,
+    s=100
+)
+
+plt.show()
+
+s controls marker size.
+
+==================================================
+26. SCATTER ALPHA
+==================================================
+
+Alpha controls transparency.
+
+PROGRAM:
+
+plt.scatter(
+    x,
+    y,
+    alpha=0.5
+)
+
+plt.show()
+
+alpha:
+0   -> fully transparent
+1   -> fully opaque
+
+==================================================
+27. BAR CHART
+==================================================
+
+A bar chart compares categories.
+
+PROGRAM:
+
+import matplotlib.pyplot as plt
+
+x = ["Python", "Java", "C", "C++"]
+y = [90, 70, 60, 50]
+
+plt.bar(x, y)
+
+plt.show()
+
+Each category gets a vertical bar.
+
+==================================================
+28. HORIZONTAL BAR CHART
+==================================================
+
+Use barh().
+
+PROGRAM:
+
+plt.barh(x, y)
+
+plt.show()
+
+barh() creates horizontal bars.
+
+==================================================
+29. BAR COLOR
+==================================================
+
+PROGRAM:
+
+plt.bar(
+    x,
+    y,
+    color="orange"
+)
+
+plt.show()
+
+==================================================
+30. BAR WIDTH
+==================================================
+
+Use width.
+
+PROGRAM:
+
+plt.bar(
+    x,
+    y,
+    width=0.5
+)
+
+plt.show()
+
+width controls the thickness of vertical bars.
+
+For horizontal bars, use height.
+
+==================================================
+31. HISTOGRAM
+==================================================
+
+A histogram shows the distribution of numerical data.
+
+PROGRAM:
+
+import matplotlib.pyplot as plt
+
+values = [10, 20, 20, 30, 30, 30, 40, 40, 50]
+
+plt.hist(values)
+
+plt.show()
+
+The data is divided into intervals called bins.
+
+==================================================
+32. HISTOGRAM BINS
+==================================================
+
+Use bins to control the number of intervals.
+
+PROGRAM:
+
+plt.hist(values, bins=5)
+
+plt.show()
+
+More bins can show more detail.
+Fewer bins create broader groups.
+
+==================================================
+33. PIE CHART
+==================================================
+
+A pie chart displays parts of a whole.
+
+PROGRAM:
+
+import matplotlib.pyplot as plt
+
+values = [40, 30, 20, 10]
+labels = ["Python", "Java", "C", "C++"]
+
+plt.pie(values, labels=labels)
+
+plt.show()
+
+The total is represented as the complete circle.
+
+==================================================
+34. PIE CHART START ANGLE
+==================================================
+
+Use startangle.
+
+PROGRAM:
+
+plt.pie(
+    values,
+    labels=labels,
+    startangle=90
+)
+
+plt.show()
+
+startangle=90 rotates the starting position by 90 degrees.
+
+==================================================
+35. PIE CHART EXPLODE
+==================================================
+
+explode separates selected slices.
+
+PROGRAM:
+
+values = [40, 30, 20, 10]
+explode = [0.1, 0, 0, 0]
+
+plt.pie(
+    values,
+    explode=explode,
+    labels=labels
+)
+
+plt.show()
+
+0.1 moves the first slice outward.
+
+==================================================
+36. PIE CHART SHADOW
+==================================================
+
+PROGRAM:
+
+plt.pie(
+    values,
+    labels=labels,
+    shadow=True
+)
+
+plt.show()
+
+shadow=True adds a shadow effect.
+
+==================================================
+37. PIE CHART LEGEND
+==================================================
+
+PROGRAM:
+
+plt.pie(values)
+
+plt.legend(labels)
+
+plt.show()
+
+legend() displays category names in a legend.
+
+==================================================
+38. PIE CHART PERCENTAGES
+==================================================
+
+Use autopct.
+
+PROGRAM:
+
+plt.pie(
+    values,
+    labels=labels,
+    autopct="%1.1f%%"
+)
+
+plt.show()
+
+autopct formats the percentage shown inside slices.
+
+==================================================
+39. LEGEND
+==================================================
+
+A legend identifies plotted data.
+
+PROGRAM:
+
+import matplotlib.pyplot as plt
+
+x = [1, 2, 3]
+y1 = [10, 20, 30]
+y2 = [30, 20, 10]
+
+plt.plot(x, y1, label="Product A")
+plt.plot(x, y2, label="Product B")
+
+plt.legend()
+
+plt.show()
+
+The label argument gives each line a name.
+legend() displays those names.
+
+==================================================
+40. LEGEND LOCATION
+==================================================
+
+PROGRAM:
+
+plt.legend(loc="upper right")
+
+Common locations:
+
+upper right
+upper left
+lower right
+lower left
+center
+center right
+center left
+upper center
+lower center
+
+==================================================
+41. FIGURE
+==================================================
+
+A figure is the overall drawing area that can contain one or
+more axes/subplots.
+
+PROGRAM:
+
+import matplotlib.pyplot as plt
+
+plt.figure()
+
+plt.plot([1, 2, 3], [10, 20, 30])
+
+plt.show()
+
+==================================================
+42. FIGURE SIZE
+==================================================
+
+Use figsize.
+
+PROGRAM:
+
+plt.figure(figsize=(8, 5))
+
+plt.plot([1, 2, 3], [10, 20, 30])
+
+plt.show()
+
+figsize=(width, height)
+
+The values are measured in inches.
+
+==================================================
+43. FIGURE DPI
+==================================================
+
+DPI means dots per inch.
+
+PROGRAM:
+
+plt.figure(figsize=(8, 5), dpi=100)
+
+plt.plot([1, 2, 3], [10, 20, 30])
+
+plt.show()
+
+Higher DPI can produce a higher-resolution figure.
+
+==================================================
+44. SAVE A CHART
+==================================================
+
+Use savefig().
+
+PROGRAM:
+
+import matplotlib.pyplot as plt
+
+plt.plot([1, 2, 3], [10, 20, 30])
+
+plt.savefig("chart.png")
+
+plt.show()
+
+The chart is saved as chart.png.
+
+Other formats can include:
+.png
+.jpg
+.svg
+.pdf
+
+==================================================
+45. SHOW VS SAVE
+==================================================
+
+plt.show()
+
+Displays the chart.
+
+plt.savefig("chart.png")
+
+Saves the chart to a file.
+
+You can use both.
+
+==================================================
+46. AXES
+==================================================
+
+An Axes object represents the plotting area where data is drawn.
+
+Basic object-oriented approach:
+
+import matplotlib.pyplot as plt
+
+fig, ax = plt.subplots()
+
+ax.plot([1, 2, 3], [10, 20, 30])
+
+ax.set_title("Sales")
+ax.set_xlabel("Month")
+ax.set_ylabel("Sales")
+
+plt.show()
+
+fig -> complete figure
+ax  -> plotting area
+
+This approach is very useful for larger projects.
+
+==================================================
+47. FIGURE AND AXES
+==================================================
+
+PROGRAM:
+
+fig, ax = plt.subplots(2, 1)
+
+ax[0].plot([1, 2, 3], [1, 2, 3])
+ax[0].set_title("First")
+
+ax[1].plot([1, 2, 3], [3, 2, 1])
+ax[1].set_title("Second")
+
+plt.tight_layout()
+plt.show()
+
+STEP BY STEP:
+
+1. plt.subplots(2, 1) creates 2 rows and 1 column.
+2. ax[0] refers to the first axes.
+3. ax[1] refers to the second axes.
+4. Each axes receives its own plot.
+5. tight_layout() helps prevent overlapping labels.
+
+==================================================
+48. ADD TEXT
+==================================================
+
+Use plt.text().
+
+PROGRAM:
+
+plt.plot([1, 2, 3], [10, 20, 30])
+
+plt.text(2, 20, "Important Point")
+
+plt.show()
+
+text(x, y, message)
+
+The text is placed near the specified coordinate.
+
+==================================================
+49. ANNOTATIONS
+==================================================
+
+Use annotate() to point out a specific location.
+
+PROGRAM:
+
+plt.plot([1, 2, 3], [10, 20, 30])
+
+plt.annotate(
+    "Highest",
+    xy=(3, 30),
+    xytext=(2, 35),
+    arrowprops=dict(arrowstyle="->")
+)
+
+plt.show()
+
+xy identifies the point.
+xytext identifies the text position.
+arrowprops defines the arrow.
+
+==================================================
+50. LIMITS
+==================================================
+
+Set x-axis limits:
+
+plt.xlim(0, 5)
+
+Set y-axis limits:
+
+plt.ylim(0, 50)
+
+PROGRAM:
+
+plt.plot([1, 2, 3, 4], [10, 20, 30, 40])
+
+plt.xlim(0, 5)
+plt.ylim(0, 50)
+
+plt.show()
+
+==================================================
+51. TICKS
+==================================================
+
+Ticks are the marks/values shown along axes.
+
+PROGRAM:
+
+plt.plot([1, 2, 3, 4], [10, 20, 30, 40])
+
+plt.xticks([1, 2, 3, 4])
+plt.yticks([10, 20, 30, 40])
+
+plt.show()
+
+==================================================
+52. CUSTOM TICK LABELS
+==================================================
+
+PROGRAM:
+
+plt.plot([1, 2, 3], [10, 20, 30])
+
+plt.xticks(
+    [1, 2, 3],
+    ["Jan", "Feb", "Mar"]
+)
+
+plt.show()
+
+The numeric positions remain 1, 2, 3 but the displayed labels
+become Jan, Feb, Mar.
+
+==================================================
+53. ROTATE TICK LABELS
+==================================================
+
+PROGRAM:
+
+plt.xticks(rotation=45)
+
+Useful when category names are long.
+
+==================================================
+54. STYLE SHEETS
+==================================================
+
+Matplotlib provides style sheets.
+
+PROGRAM:
+
+import matplotlib.pyplot as plt
+
+print(plt.style.available)
+
+A style can be selected with:
+
+plt.style.use("ggplot")
+
+plt.plot([1, 2, 3], [10, 20, 30])
+
+plt.show()
+
+Style names can vary by Matplotlib version, so checking
+plt.style.available is useful.
+
+==================================================
+55. CUSTOMIZE FONT
+==================================================
+
+PROGRAM:
+
+plt.title(
+    "Sales",
+    fontsize=20,
+    fontweight="bold"
+)
+
+plt.xlabel(
+    "Month",
+    fontsize=14
+)
+
+plt.ylabel(
+    "Amount",
+    fontsize=14
+)
+
+plt.show()
+
+fontsize controls text size.
+fontweight controls thickness.
+
+==================================================
+56. MULTIPLE PLOTS WITH LABELS
+==================================================
+
+PROGRAM:
+
+import matplotlib.pyplot as plt
+
+months = ["Jan", "Feb", "Mar", "Apr"]
+
+sales = [100, 150, 120, 180]
+expenses = [80, 100, 90, 110]
+
+plt.plot(months, sales, marker="o", label="Sales")
+plt.plot(months, expenses, marker="o", label="Expenses")
+
+plt.title("Monthly Report")
+plt.xlabel("Month")
+plt.ylabel("Amount")
+plt.grid()
+plt.legend()
+
+plt.show()
+
+This demonstrates a complete basic line-chart workflow.
+
+==================================================
+57. REAL-WORLD EXAMPLE: STUDENT MARKS
+==================================================
+
+PROGRAM:
+
+import matplotlib.pyplot as plt
+
+subjects = ["Python", "NumPy", "Pandas", "ML"]
+marks = [85, 90, 80, 75]
+
+plt.bar(subjects, marks)
+
+plt.title("Student Marks")
+plt.xlabel("Subject")
+plt.ylabel("Marks")
+
+plt.show()
+
+STEP BY STEP:
+
+1. Create subject names.
+2. Create marks.
+3. Use bar() because we are comparing categories.
+4. Add title.
+5. Add axis labels.
+6. Display the chart.
+
+==================================================
+58. REAL-WORLD EXAMPLE: TEMPERATURE
+==================================================
+
+PROGRAM:
+
+import matplotlib.pyplot as plt
+
+days = ["Mon", "Tue", "Wed", "Thu", "Fri"]
+temperature = [30, 32, 31, 29, 33]
+
+plt.plot(
+    days,
+    temperature,
+    marker="o"
+)
+
+plt.title("Weekly Temperature")
+plt.xlabel("Day")
+plt.ylabel("Temperature (C)")
+
+plt.grid()
+plt.show()
+
+A line chart is useful because temperature changes over time.
+
+==================================================
+59. REAL-WORLD EXAMPLE: HEIGHT AND WEIGHT
+==================================================
+
+PROGRAM:
+
+import matplotlib.pyplot as plt
+
+height = [150, 160, 165, 170, 175, 180]
+weight = [50, 55, 60, 65, 70, 75]
+
+plt.scatter(height, weight)
+
+plt.title("Height vs Weight")
+plt.xlabel("Height (cm)")
+plt.ylabel("Weight (kg)")
+
+plt.show()
+
+Scatter plots are useful for examining relationships between
+two numerical variables.
+
+==================================================
+60. REAL-WORLD EXAMPLE: SALES DISTRIBUTION
+==================================================
+
+PROGRAM:
+
+import matplotlib.pyplot as plt
+
+sales = [
+    100, 120, 150, 130, 170,
+    180, 110, 140, 160, 190
+]
+
+plt.hist(sales, bins=5)
+
+plt.title("Sales Distribution")
+plt.xlabel("Sales")
+plt.ylabel("Frequency")
+
+plt.show()
+
+A histogram shows how often values fall into intervals.
+
+==================================================
+61. REAL-WORLD EXAMPLE: MARKET SHARE
+==================================================
+
+PROGRAM:
+
+import matplotlib.pyplot as plt
+
+companies = ["A", "B", "C", "D"]
+share = [40, 30, 20, 10]
+
+plt.pie(
+    share,
+    labels=companies,
+    autopct="%1.1f%%"
+)
+
+plt.title("Market Share")
+
+plt.show()
+
+A pie chart is useful when values represent parts of a whole.
+
+==================================================
+62. MATPLOTLIB + NUMPY
+==================================================
+
+NumPy and Matplotlib work very well together.
+
+PROGRAM:
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+x = np.linspace(0, 10, 100)
+y = x ** 2
+
+plt.plot(x, y)
+
+plt.title("y = x^2")
+plt.xlabel("x")
+plt.ylabel("y")
+
+plt.grid()
+plt.show()
+
+STEP BY STEP:
+
+1. NumPy creates 100 evenly spaced x values.
+2. x ** 2 calculates the square of every value.
+3. Matplotlib plots the result.
+4. The graph forms a parabola.
+
+==================================================
+63. MATPLOTLIB + PANDAS
+==================================================
+
+Pandas can store tabular data and Matplotlib can visualize it.
+
+PROGRAM:
+
+import pandas as pd
+import matplotlib.pyplot as plt
+
+data = {
+    "Month": ["Jan", "Feb", "Mar", "Apr"],
+    "Sales": [100, 150, 120, 180]
+}
+
+df = pd.DataFrame(data)
+
+plt.plot(df["Month"], df["Sales"], marker="o")
+
+plt.title("Monthly Sales")
+plt.xlabel("Month")
+plt.ylabel("Sales")
+
+plt.show()
+
+STEP BY STEP:
+
+1. Create a dictionary.
+2. Convert it into a DataFrame.
+3. Select the Month column.
+4. Select the Sales column.
+5. Pass both columns to plot().
+6. Display the chart.
+
+==================================================
+64. COMPLETE DATA VISUALIZATION PROGRAM
+==================================================
+
+PROGRAM:
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+months = np.array(["Jan", "Feb", "Mar", "Apr", "May", "Jun"])
+sales = np.array([100, 130, 120, 160, 180, 200])
+
+fig, ax = plt.subplots(figsize=(8, 5))
+
+ax.plot(
+    months,
+    sales,
+    marker="o",
+    linewidth=2,
+    label="Sales"
+)
+
+ax.set_title(
+    "Monthly Sales",
+    fontsize=18,
+    fontweight="bold"
+)
+
+ax.set_xlabel("Month")
+ax.set_ylabel("Sales")
+
+ax.grid(axis="y", linestyle="--")
+ax.legend()
+
+plt.tight_layout()
+plt.show()
+
+STEP BY STEP:
+
+1. Import NumPy.
+2. Import pyplot.
+3. Create month data.
+4. Create sales data.
+5. Create a figure and axes.
+6. Plot the sales line.
+7. Add circular markers.
+8. Set line width.
+9. Give the line a label.
+10. Set title.
+11. Set x-axis label.
+12. Set y-axis label.
+13. Add horizontal grid lines.
+14. Display legend.
+15. Adjust layout.
+16. Display the chart.
+
+==================================================
+65. COMMON MATPLOTLIB ERRORS
+==================================================
+
+ERROR 1:
+ModuleNotFoundError: No module named 'matplotlib'
+
+FIX:
+pip install matplotlib
+
+ERROR 2:
+x and y have different lengths.
+
+Wrong:
+
+x = [1, 2, 3]
+y = [10, 20]
+
+plt.plot(x, y)
+
+Both arrays should normally contain matching numbers of values.
+
+ERROR 3:
+Forgot plt.show()
+
+Add:
+
+plt.show()
+
+ERROR 4:
+Chart saved incorrectly.
+
+Use:
+
+plt.savefig("chart.png")
+
+before plt.show() when appropriate.
+
+==================================================
+66. IMPORTANT FUNCTIONS CHEAT SHEET
+==================================================
+
+IMPORT:
+import matplotlib.pyplot as plt
+
+LINE:
+plt.plot(x, y)
+
+MARKER:
+plt.plot(x, y, marker="o")
+
+SCATTER:
+plt.scatter(x, y)
+
+BAR:
+plt.bar(x, y)
+
+HORIZONTAL BAR:
+plt.barh(x, y)
+
+HISTOGRAM:
+plt.hist(data)
+
+PIE:
+plt.pie(values, labels=labels)
+
+TITLE:
+plt.title("Title")
+
+X LABEL:
+plt.xlabel("X")
+
+Y LABEL:
+plt.ylabel("Y")
+
+GRID:
+plt.grid()
+
+LEGEND:
+plt.legend()
+
+SUBPLOT:
+plt.subplot(rows, columns, position)
+
+FIGURE:
+plt.figure(figsize=(8, 5))
+
+SAVE:
+plt.savefig("chart.png")
+
+SHOW:
+plt.show()
+
+TEXT:
+plt.text(x, y, "Text")
+
+ANNOTATION:
+plt.annotate("Text", xy=(x, y))
+
+X LIMIT:
+plt.xlim(min, max)
+
+Y LIMIT:
+plt.ylim(min, max)
+
+X TICKS:
+plt.xticks(...)
+
+Y TICKS:
+plt.yticks(...)
+
+LAYOUT:
+plt.tight_layout()
+
+==================================================
+67. WHICH CHART SHOULD I USE?
+==================================================
+
+LINE CHART:
+Use for trends over time.
+
+Example:
+Monthly sales
+
+BAR CHART:
+Use for comparing categories.
+
+Example:
+Marks in different subjects
+
+SCATTER PLOT:
+Use for relationships between two numerical variables.
+
+Example:
+Height vs weight
+
+HISTOGRAM:
+Use for distribution of numerical data.
+
+Example:
+Distribution of exam marks
+
+PIE CHART:
+Use for parts of a whole.
+
+Example:
+Market share
+
+==================================================
+68. MATPLOTLIB LEARNING ORDER
+==================================================
+
+1. What is Matplotlib?
+2. Installation
+3. Import pyplot
+4. First plot
+5. Line plots
+6. Markers
+7. Line styles
+8. Labels
+9. Titles
+10. Grid
+11. Multiple lines
+12. Subplots
+13. Scatter plots
+14. Bar charts
+15. Histograms
+16. Pie charts
+17. Legends
+18. Figure size
+19. Save charts
+20. Axes objects
+21. Text and annotations
+22. Limits and ticks
+23. Style sheets
+24. NumPy integration
+25. Pandas integration
+26. Real-world projects
+
+==================================================
+69. INTERVIEW / EXAM QUESTIONS
+==================================================
+
+1. What is Matplotlib?
+2. Why is Matplotlib used?
+3. How do you install Matplotlib?
+4. What is pyplot?
+5. Why do we use plt?
+6. What does plot() do?
+7. What does show() do?
+8. What is a marker?
+9. What is linestyle?
+10. How do you change line color?
+11. How do you change line width?
+12. How do you add a title?
+13. How do you add x and y labels?
+14. How do you display grid lines?
+15. What is a subplot?
+16. What is a scatter plot?
+17. What is a bar chart?
+18. What is a histogram?
+19. What is a pie chart?
+20. What is a legend?
+21. What is figsize?
+22. What is DPI?
+23. How do you save a chart?
+24. What is an Axes object?
+25. Difference between figure and axes?
+26. What does annotate() do?
+27. What does xlim() do?
+28. What does ylim() do?
+29. What does xticks() do?
+30. How does Matplotlib work with NumPy?
+31. How does Matplotlib work with Pandas?
+32. Which chart is best for trends?
+33. Which chart is best for category comparison?
+34. Which chart is best for distributions?
+35. Which chart is best for relationships?
+
+==================================================
+70. QUICK REVISION
+==================================================
+
+Matplotlib = Python data visualization library.
+
+Basic workflow:
+
+IMPORT
+  ->
+CREATE DATA
+  ->
+CHOOSE CHART
+  ->
+CUSTOMIZE
+  ->
+LABEL
+  ->
+SHOW / SAVE
+
+Example:
+
+import matplotlib.pyplot as plt
+
+x = [1, 2, 3, 4]
+y = [10, 20, 30, 40]
+
+plt.plot(x, y)
+plt.title("My Chart")
+plt.xlabel("X")
+plt.ylabel("Y")
+plt.grid()
+plt.show()
+
+Remember:
+
+plot()       -> line chart
+scatter()    -> scatter plot
+bar()        -> bar chart
+barh()       -> horizontal bar chart
+hist()       -> histogram
+pie()        -> pie chart
+subplot()    -> multiple plots
+legend()     -> chart legend
+grid()       -> grid
+show()       -> display
+savefig()    -> save
+
+==================================================
+71. FINAL PRACTICE PROGRAM
+==================================================
+
+Create a program that:
+
+1. Stores six months.
+2. Stores sales for each month.
+3. Uses a line chart.
+4. Adds markers.
+5. Adds title.
+6. Adds axis labels.
+7. Adds grid.
+8. Adds legend.
+9. Saves the chart.
+10. Displays the chart.
+
+SOLUTION:
+
+import matplotlib.pyplot as plt
+
+months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun"]
+sales = [100, 130, 120, 160, 180, 200]
+
+plt.plot(
+    months,
+    sales,
+    marker="o",
+    linewidth=2,
+    label="Sales"
+)
+
+plt.title("Monthly Sales")
+plt.xlabel("Month")
+plt.ylabel("Sales")
+
+plt.grid(axis="y", linestyle="--")
+plt.legend()
+
+plt.savefig("monthly_sales.png")
+plt.show()
+
+==================================================
+72. IMPORTANT NOTE
+==================================================
+
+Matplotlib is primarily a visualization library. NumPy is mainly
+for numerical arrays and calculations, while Pandas is mainly for
+tabular data manipulation and analysis.
+
+A common Data Science workflow is:
+
+Pandas
+  |
+  v
+Clean / Analyze Data
+  |
+  v
+NumPy calculations
+  |
+  v
+Matplotlib visualization
+  |
+  v
+Insights / Report
+
+
+
+==================================================
+END OF MATPLOTLIB NOTES
+==================================================

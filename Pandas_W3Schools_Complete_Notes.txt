@@ -1,0 +1,1022 @@
+PANDAS – COMPLETE BEGINNER-FRIENDLY NOTES
+Based on the topic sequence and concepts covered in the W3Schools Pandas Tutorial.
+
+Reference:
+W3Schools Pandas Tutorial – https://www.w3schools.com/python/pandas_tutorial.asp
+
+============================================================
+1. WHAT IS PANDAS?
+============================================================
+
+Pandas is a Python library used for working with data sets.
+
+It provides tools for:
+- Reading data
+- Organizing data
+- Filtering data
+- Cleaning data
+- Analyzing data
+- Manipulating data
+- Finding statistics
+- Preparing data for Machine Learning
+- Visualizing data
+
+Pandas is especially useful for tabular data such as Excel files, CSV files, database tables, JSON data, business reports, student records, sales data, and financial data.
+
+Example:
+    import pandas as pd
+
+    data = {
+        "Name": ["Arun", "Priya", "Kumar"],
+        "Age": [21, 22, 20]
+    }
+
+    df = pd.DataFrame(data)
+    print(df)
+
+Here, df is a Pandas DataFrame.
+
+============================================================
+2. WHY DO WE USE PANDAS?
+============================================================
+
+Pandas makes data operations easier and faster.
+
+Main reasons:
+1. Data organization – store data in rows and columns.
+2. Data analysis – calculate average, minimum, maximum, count, etc.
+3. Data cleaning – handle missing, incorrect, and duplicate data.
+4. Data filtering – select only the rows or columns needed.
+5. File handling – read and write CSV, JSON, Excel, and other formats.
+6. Machine Learning – prepare data before training ML models.
+7. Data Science – analyze and explore datasets efficiently.
+
+============================================================
+3. HISTORY OF PANDAS
+============================================================
+
+Pandas was created by Wes McKinney in 2008.
+
+The name Pandas is associated with:
+- Panel Data
+- Python Data Analysis
+
+============================================================
+4. INSTALLING PANDAS
+============================================================
+
+If Python and PIP are installed:
+
+    pip install pandas
+
+Windows CMD example:
+
+    C:\Users\YourName> pip install pandas
+
+============================================================
+5. IMPORTING PANDAS
+============================================================
+
+Basic import:
+
+    import pandas
+
+Common alias:
+
+    import pandas as pd
+
+The alias pd is the standard short name commonly used for Pandas.
+
+============================================================
+6. CHECK PANDAS VERSION
+============================================================
+
+    import pandas as pd
+    print(pd.__version__)
+
+============================================================
+7. WHAT IS A SERIES?
+============================================================
+
+A Pandas Series is a one-dimensional labeled array.
+
+Think of a Series as one column of data.
+
+Example:
+
+    import pandas as pd
+
+    values = [10, 20, 30, 40]
+    s = pd.Series(values)
+    print(s)
+
+The default index starts at 0.
+
+============================================================
+8. SERIES INDEX
+============================================================
+
+Example:
+
+    s = pd.Series([10, 20, 30])
+    print(s[0])
+
+Output:
+
+    10
+
+============================================================
+9. CUSTOM INDEX IN SERIES
+============================================================
+
+    s = pd.Series(
+        [10, 20, 30],
+        index=["a", "b", "c"]
+    )
+
+    print(s["b"])
+
+Output:
+
+    20
+
+============================================================
+10. SERIES FROM A DICTIONARY
+============================================================
+
+    data = {
+        "day1": 100,
+        "day2": 200,
+        "day3": 300
+    }
+
+    s = pd.Series(data)
+    print(s)
+
+Dictionary keys become Series labels.
+
+============================================================
+11. WHAT IS A DATAFRAME?
+============================================================
+
+A DataFrame is a two-dimensional labeled data structure.
+
+It contains:
+- Rows
+- Columns
+- Index
+- Data
+
+Think of a DataFrame as a table similar to an Excel spreadsheet or database table.
+
+Example:
+
+    data = {
+        "Name": ["Arun", "Priya", "Kumar"],
+        "Age": [21, 22, 20]
+    }
+
+    df = pd.DataFrame(data)
+    print(df)
+
+============================================================
+12. SERIES VS DATAFRAME
+============================================================
+
+Series:
+- One-dimensional
+- Similar to one column
+- Values + index
+
+DataFrame:
+- Two-dimensional
+- Rows + columns
+- Can contain multiple Series/columns
+
+Remember:
+
+    Series    -> One column
+    DataFrame -> Complete table
+
+============================================================
+13. LOCATING ROWS WITH LOC
+============================================================
+
+loc selects data using labels.
+
+    print(df.loc[0])
+
+Multiple rows:
+
+    print(df.loc[[0, 2]])
+
+============================================================
+14. NAMED INDEXES
+============================================================
+
+    df = pd.DataFrame(
+        data,
+        index=["student1", "student2", "student3"]
+    )
+
+    print(df.loc["student2"])
+
+============================================================
+15. LOCATING ROWS WITH ILOC
+============================================================
+
+iloc selects data using integer position.
+
+    print(df.iloc[0])
+
+Difference:
+
+    loc  -> label based
+    iloc -> integer-position based
+
+============================================================
+16. READING CSV FILES
+============================================================
+
+CSV means Comma-Separated Values.
+
+Read a CSV:
+
+    df = pd.read_csv("data.csv")
+    print(df)
+
+Display the complete DataFrame:
+
+    print(df.to_string())
+
+CSV is commonly used for datasets, reports, and data exchange.
+
+============================================================
+17. READING JSON FILES
+============================================================
+
+JSON means JavaScript Object Notation.
+
+    df = pd.read_json("data.json")
+    print(df.to_string())
+
+JSON is common in APIs and web applications.
+
+============================================================
+18. ANALYZING DATA WITH HEAD()
+============================================================
+
+head() returns the first rows.
+
+    print(df.head())
+
+Default is 5 rows.
+
+    print(df.head(10))
+
+============================================================
+19. ANALYZING DATA WITH TAIL()
+============================================================
+
+tail() returns the last rows.
+
+    print(df.tail())
+    print(df.tail(10))
+
+============================================================
+20. INFO()
+============================================================
+
+info() gives important DataFrame information.
+
+    print(df.info())
+
+It can show:
+- Number of entries
+- Column names
+- Data types
+- Non-null values
+- Memory usage
+
+============================================================
+21. DATA TYPES
+============================================================
+
+Common Pandas data types:
+- int64 – integers
+- float64 – decimal numbers
+- object – commonly text/string data
+- bool – True/False
+- datetime – date/time data
+
+Check types:
+
+    print(df.dtypes)
+
+============================================================
+22. DESCRIBE()
+============================================================
+
+describe() provides statistical information for numerical columns.
+
+    print(df.describe())
+
+Common results:
+- count
+- mean
+- standard deviation
+- minimum
+- 25% percentile
+- 50% percentile
+- 75% percentile
+- maximum
+
+============================================================
+23. DATAFRAME SHAPE AND COLUMNS
+============================================================
+
+Column names:
+
+    print(df.columns)
+
+Index:
+
+    print(df.index)
+
+Shape:
+
+    print(df.shape)
+
+If output is (100, 5), it means 100 rows and 5 columns.
+
+============================================================
+24. SELECTING COLUMNS
+============================================================
+
+One column:
+
+    print(df["Name"])
+
+Multiple columns:
+
+    print(df[["Name", "Age"]])
+
+One column generally returns a Series; multiple columns return a DataFrame.
+
+============================================================
+25. FILTERING DATA
+============================================================
+
+Filter rows using a condition:
+
+    print(df[df["Age"] > 20])
+
+Another example:
+
+    print(df[df["Salary"] >= 30000])
+
+============================================================
+26. MULTIPLE CONDITIONS
+============================================================
+
+Use:
+- & -> AND
+- | -> OR
+- ~ -> NOT
+
+Example:
+
+    result = df[
+        (df["Age"] > 20) &
+        (df["Salary"] > 30000)
+    ]
+
+    print(result)
+
+Use parentheses around conditions.
+
+============================================================
+27. ADDING A NEW COLUMN
+============================================================
+
+    df["City"] = ["Chennai", "Madurai", "Coimbatore"]
+
+Calculated column:
+
+    df["Total"] = df["Price"] * df["Quantity"]
+
+============================================================
+28. REMOVING COLUMNS
+============================================================
+
+    df = df.drop("Age", axis=1)
+
+Multiple columns:
+
+    df = df.drop(["Age", "City"], axis=1)
+
+axis=1 means columns.
+
+============================================================
+29. ADDING ROWS
+============================================================
+
+A DataFrame can be extended with concat():
+
+    new_data = pd.DataFrame({
+        "Name": ["Ravi"],
+        "Age": [23]
+    })
+
+    df = pd.concat([df, new_data], ignore_index=True)
+
+============================================================
+30. REMOVING ROWS
+============================================================
+
+    df = df.drop(0)
+
+This removes the row with index 0.
+
+============================================================
+31. SORTING DATA
+============================================================
+
+Ascending:
+
+    df = df.sort_values("Age")
+
+Descending:
+
+    df = df.sort_values("Age", ascending=False)
+
+============================================================
+32. CLEANING DATA
+============================================================
+
+Real-world data can contain:
+- Empty cells
+- Wrong data
+- Incorrect formats
+- Duplicate rows
+- Missing values
+- Invalid values
+
+Data cleaning means identifying and correcting these problems before analysis.
+
+Typical workflow:
+
+    Raw Data
+       |
+       v
+    Inspect
+       |
+       v
+    Find Problems
+       |
+       v
+    Clean Data
+       |
+       v
+    Analyze Data
+
+============================================================
+33. MISSING / EMPTY CELLS
+============================================================
+
+A missing value means a value is absent.
+
+NaN commonly represents a missing value.
+
+Check missing values:
+
+    print(df.isna())
+
+Count missing values:
+
+    print(df.isna().sum())
+
+============================================================
+34. REMOVE EMPTY CELLS
+============================================================
+
+dropna() removes rows containing missing values.
+
+    df = df.dropna()
+
+Important: deleting data is not always the best solution. Sometimes missing values should be replaced.
+
+============================================================
+35. FILL EMPTY CELLS
+============================================================
+
+fillna() replaces missing values.
+
+    df["Age"] = df["Age"].fillna(0)
+
+Using the mean:
+
+    df["Age"] = df["Age"].fillna(df["Age"].mean())
+
+============================================================
+36. CLEANING WRONG FORMAT
+============================================================
+
+Different date formats can make analysis difficult.
+
+Example:
+
+    df["Date"] = pd.to_datetime(df["Date"])
+
+Converting data into a consistent format improves analysis.
+
+============================================================
+37. CLEANING WRONG DATA
+============================================================
+
+Wrong data means values that do not make sense for the dataset.
+
+Example:
+
+    Age
+    21
+    22
+    250
+    20
+
+If 250 is invalid, it should be corrected or removed according to the real-world rules of the dataset.
+
+============================================================
+38. REMOVING DUPLICATES
+============================================================
+
+Check duplicates:
+
+    print(df.duplicated())
+
+Remove duplicates:
+
+    df = df.drop_duplicates()
+
+============================================================
+39. CORRELATION
+============================================================
+
+Correlation measures the relationship between numerical variables.
+
+    df.corr()
+
+Correlation is generally between -1 and +1.
+
+    +1 -> strong positive relationship
+     0 -> little/no linear relationship
+    -1 -> strong negative relationship
+
+Important:
+Correlation does not automatically mean causation.
+
+============================================================
+40. PANDAS PLOTTING
+============================================================
+
+Pandas can work with Matplotlib for charts.
+
+    import matplotlib.pyplot as plt
+
+    df.plot()
+    plt.show()
+
+Common charts:
+- Line
+- Bar
+- Histogram
+- Scatter
+- Box plot
+
+============================================================
+41. LINE PLOT
+============================================================
+
+Useful for trends, especially over time.
+
+    df.plot(x="Date", y="Sales", kind="line")
+
+============================================================
+42. BAR PLOT
+============================================================
+
+Useful for comparing categories.
+
+    df.plot(x="Product", y="Sales", kind="bar")
+
+============================================================
+43. HISTOGRAM
+============================================================
+
+Shows the distribution of numerical values.
+
+    df["Age"].plot(kind="hist")
+
+============================================================
+44. SCATTER PLOT
+============================================================
+
+Shows the relationship between two numerical variables.
+
+    df.plot(
+        x="Hours",
+        y="Marks",
+        kind="scatter"
+    )
+
+============================================================
+45. GROUPBY()
+============================================================
+
+groupby() groups rows according to a column.
+
+Example:
+
+    result = df.groupby("Department")["Salary"].mean()
+    print(result)
+
+Useful questions:
+- Average salary by department
+- Total sales by product
+- Number of students by class
+
+============================================================
+46. AGGREGATION
+============================================================
+
+Common aggregation functions:
+
+    mean()
+    sum()
+    min()
+    max()
+    count()
+    median()
+
+Example:
+
+    print(df["Salary"].mean())
+    print(df["Salary"].max())
+    print(df["Salary"].min())
+
+============================================================
+47. MERGING DATAFRAMES
+============================================================
+
+Multiple datasets can be combined with merge().
+
+Example:
+
+    result = pd.merge(df1, df2, on="StudentID")
+
+This is similar to joining tables in a database.
+
+============================================================
+48. CONCATENATING DATAFRAMES
+============================================================
+
+concat() combines DataFrames.
+
+    result = pd.concat([df1, df2])
+
+Useful when datasets have compatible structures.
+
+============================================================
+49. EXPORTING DATA
+============================================================
+
+Save to CSV:
+
+    df.to_csv("output.csv", index=False)
+
+Save to JSON:
+
+    df.to_json("output.json")
+
+============================================================
+50. PANDAS AND MACHINE LEARNING
+============================================================
+
+Pandas is frequently used before Machine Learning.
+
+Typical workflow:
+
+    Dataset
+       |
+       v
+    Pandas
+       |
+       +--> Inspect
+       +--> Clean
+       +--> Transform
+       +--> Filter
+       +--> Analyze
+       |
+       v
+    ML Model
+       |
+       v
+    Prediction
+
+Common preparation tasks:
+- Remove duplicates
+- Handle missing values
+- Convert data types
+- Select useful columns
+- Transform data
+- Separate features and target
+
+============================================================
+51. PANDAS VS NUMPY
+============================================================
+
+NumPy:
+- Mainly works with arrays
+- Excellent for numerical computing
+- Fast mathematical operations
+
+Pandas:
+- Mainly works with Series and DataFrames
+- Excellent for tabular data
+- Strong data cleaning and analysis tools
+
+Simple memory:
+
+    NumPy  -> Numerical arrays
+    Pandas -> Tabular data analysis
+
+============================================================
+52. PANDAS VS EXCEL
+============================================================
+
+Excel:
+- Interactive spreadsheet
+- Easy for manual work
+- Good for smaller workflows
+
+Pandas:
+- Programming-based analysis
+- Repeatable and automatable
+- Integrates with Python, NumPy and ML
+- Useful for larger data workflows
+
+They can also be used together.
+
+============================================================
+53. COMMON PANDAS CHEAT SHEET
+============================================================
+
+Import:
+
+    import pandas as pd
+
+Create:
+
+    pd.Series(data)
+    pd.DataFrame(data)
+
+Inspect:
+
+    df.head()
+    df.tail()
+    df.info()
+    df.describe()
+    df.shape
+    df.columns
+
+Select:
+
+    df["column"]
+    df[["col1", "col2"]]
+    df.loc[0]
+    df.iloc[0]
+
+Clean:
+
+    df.isna()
+    df.dropna()
+    df.fillna()
+    df.drop_duplicates()
+
+Analyze:
+
+    df.mean()
+    df.sum()
+    df.min()
+    df.max()
+    df.count()
+    df.corr()
+    df.groupby("column")
+
+Sort:
+
+    df.sort_values("column")
+
+Read:
+
+    pd.read_csv("file.csv")
+    pd.read_json("file.json")
+
+Write:
+
+    df.to_csv("file.csv")
+    df.to_json("file.json")
+
+============================================================
+54. COMPLETE BEGINNER EXAMPLE
+============================================================
+
+    import pandas as pd
+
+    data = {
+        "Name": ["Arun", "Priya", "Kumar", "Ravi"],
+        "Maths": [80, 90, 65, 75],
+        "Science": [85, 88, 70, 78]
+    }
+
+    df = pd.DataFrame(data)
+
+    print("Student Data:")
+    print(df)
+
+    print("\nFirst rows:")
+    print(df.head())
+
+    print("\nAverage Maths mark:")
+    print(df["Maths"].mean())
+
+    print("\nHighest Science mark:")
+    print(df["Science"].max())
+
+    print("\nStudents with Maths > 70:")
+    print(df[df["Maths"] > 70])
+
+This demonstrates:
+- Creating a DataFrame
+- Viewing data
+- Calculating an average
+- Finding a maximum
+- Filtering rows
+
+============================================================
+55. PANDAS CONCEPT MAP
+============================================================
+
+PANDAS
+ |
+ +-- Series
+ |    +-- One-dimensional data
+ |    +-- Index
+ |
+ +-- DataFrame
+      +-- Rows
+      +-- Columns
+      +-- Index
+      +-- Data
+
+Data Input
+ |
+ +-- CSV
+ +-- JSON
+ |
+ v
+Data Inspection
+ |
+ +-- head()
+ +-- tail()
+ +-- info()
+ +-- describe()
+ |
+ v
+Data Cleaning
+ |
+ +-- Missing values
+ +-- Wrong formats
+ +-- Wrong data
+ +-- Duplicates
+ |
+ v
+Data Analysis
+ |
+ +-- Filtering
+ +-- Sorting
+ +-- Grouping
+ +-- Aggregation
+ +-- Correlation
+ |
+ v
+Visualization
+ |
+ +-- Line
+ +-- Bar
+ +-- Histogram
+ +-- Scatter
+ |
+ v
+Export / Machine Learning / Reporting
+
+============================================================
+56. IMPORTANT INTERVIEW / EXAM QUESTIONS
+============================================================
+
+1. What is Pandas?
+2. Why is Pandas used?
+3. Who created Pandas?
+4. When was Pandas created?
+5. What is a Series?
+6. What is a DataFrame?
+7. Difference between Series and DataFrame?
+8. What is loc?
+9. Difference between loc and iloc?
+10. How do you read a CSV file?
+11. How do you read a JSON file?
+12. What does head() do?
+13. What does tail() do?
+14. What does info() do?
+15. What does describe() do?
+16. How do you find missing values?
+17. How do you remove missing values?
+18. How do you fill missing values?
+19. How do you remove duplicate rows?
+20. What is correlation?
+21. What is groupby()?
+22. How do you filter DataFrame rows?
+23. How do you sort a DataFrame?
+24. How do you add a new column?
+25. How do you save a DataFrame to CSV?
+
+============================================================
+57. RECOMMENDED LEARNING ORDER
+============================================================
+
+Step 1  -> Learn basic Python
+Step 2  -> Install Pandas
+Step 3  -> Import Pandas
+Step 4  -> Learn Series
+Step 5  -> Learn DataFrames
+Step 6  -> Read CSV
+Step 7  -> Read JSON
+Step 8  -> Inspect data
+Step 9  -> Select and filter data
+Step 10 -> Clean missing data
+Step 11 -> Fix wrong data/formats
+Step 12 -> Remove duplicates
+Step 13 -> Analyze and aggregate
+Step 14 -> Study correlation
+Step 15 -> Create plots
+Step 16 -> Apply Pandas to real datasets
+
+============================================================
+58. FINAL SUMMARY
+============================================================
+
+Pandas is a Python library for data analysis and manipulation.
+
+The two most important structures are:
+
+    Series    -> One-dimensional labeled data
+    DataFrame -> Two-dimensional tabular data
+
+Important beginner skills:
+- Import Pandas
+- Create Series
+- Create DataFrames
+- Read CSV and JSON
+- Inspect data
+- Select columns
+- Filter rows
+- Sort data
+- Handle missing values
+- Fix incorrect data
+- Remove duplicates
+- Group and aggregate
+- Calculate statistics
+- Find correlations
+- Plot data
+- Export cleaned data
+
+Easy way to remember:
+
+    READ -> INSPECT -> CLEAN -> ANALYZE -> VISUALIZE -> EXPORT
+
+Pandas is useful for:
+- Data Analysts
+- Data Scientists
+- Python Developers
+- Machine Learning Engineers
+- Researchers
+- Business Analysts
+
+============================================================
+END OF PANDAS NOTES
+============================================================
+
+W3Schools references:
+https://www.w3schools.com/python/pandas_tutorial.asp
+https://www.w3schools.com/python/pandas/pandas_syllabus.asp
+https://www.w3schools.com/python/pandas/pandas_intro.asp

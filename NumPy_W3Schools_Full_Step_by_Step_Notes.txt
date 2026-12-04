@@ -1,0 +1,1332 @@
+NUMPY - FULL BEGINNER NOTES
+
+==================================================
+01. WHAT IS NUMPY?
+==================================================
+
+NumPy is a Python library for numerical computing and arrays.
+NumPy means Numerical Python. Its main array object is ndarray.
+
+Why use it?
+- Fast numerical operations
+- Arrays and matrices
+- Statistics and mathematics
+- Data Science
+- Machine Learning
+- Scientific computing
+- Image processing
+
+History:
+NumPy was created in 2005 by Travis Oliphant.
+
+PROGRAM:
+import numpy as np
+
+arr = np.array([1, 2, 3, 4, 5])
+print(arr)
+print(type(arr))
+
+STEP BY STEP:
+1. import numpy as np imports NumPy and gives it the short name np.
+2. np.array(...) creates a NumPy ndarray.
+3. The list contains five numbers.
+4. print(arr) displays the array.
+5. type(arr) shows that the object is numpy.ndarray.
+
+==================================================
+02. WHY NUMPY?
+==================================================
+
+Python lists are general-purpose collections. NumPy arrays are
+optimized for numerical operations.
+
+PROGRAM:
+import numpy as np
+
+a = np.array([10, 20, 30])
+b = np.array([1, 2, 3])
+
+print(a + b)
+
+RESULT:
+[11 22 33]
+
+STEP BY STEP:
+10 + 1 = 11
+20 + 2 = 22
+30 + 3 = 33
+
+NumPy performs the operation element by element.
+
+==================================================
+03. INSTALL NUMPY
+==================================================
+
+Windows CMD:
+pip install numpy
+
+Alternative:
+py -m pip install numpy
+
+Test:
+python -c "import numpy; print(numpy.__version__)"
+
+==================================================
+04. IMPORT AND VERSION
+==================================================
+
+import numpy as np
+print(np.__version__)
+
+np is the conventional alias for NumPy.
+
+==================================================
+05. CREATING ARRAYS
+==================================================
+
+1-D:
+arr = np.array([1, 2, 3])
+
+2-D:
+arr = np.array([[1, 2], [3, 4]])
+
+3-D:
+arr = np.array([[[1, 2], [3, 4]],
+                [[5, 6], [7, 8]]])
+
+0-D:
+arr = np.array(42)
+
+==================================================
+06. NUMBER OF DIMENSIONS
+==================================================
+
+PROGRAM:
+import numpy as np
+
+a = np.array(10)
+b = np.array([1, 2, 3])
+c = np.array([[1, 2], [3, 4]])
+
+print(a.ndim)
+print(b.ndim)
+print(c.ndim)
+
+RESULT:
+0
+1
+2
+
+ndim tells how many dimensions an array has.
+
+==================================================
+07. ARRAY INDEXING
+==================================================
+
+Indexes start from 0.
+
+arr = np.array([10, 20, 30, 40])
+
+print(arr[0])   # 10
+print(arr[2])   # 30
+
+Mapping:
+0 -> 10
+1 -> 20
+2 -> 30
+3 -> 40
+
+==================================================
+08. NEGATIVE INDEXING
+==================================================
+
+arr = np.array([10, 20, 30, 40])
+
+print(arr[-1])  # 40
+print(arr[-2])  # 30
+
+-1 means last element.
+
+==================================================
+09. 2-D INDEXING
+==================================================
+
+arr = np.array([[1, 2, 3], [4, 5, 6]])
+
+print(arr[0, 1])
+print(arr[1, 2])
+
+arr[row, column]
+
+arr[0,1] -> first row, second column -> 2
+arr[1,2] -> second row, third column -> 6
+
+==================================================
+10. 3-D INDEXING
+==================================================
+
+arr = np.array([
+    [[1, 2, 3], [4, 5, 6]],
+    [[7, 8, 9], [10, 11, 12]]
+])
+
+print(arr[0, 1, 2])
+
+Result:
+6
+
+The indexes select:
+outer array 0 -> first block
+row 1        -> second row
+column 2     -> third value
+
+==================================================
+11. ARRAY SLICING
+==================================================
+
+Syntax:
+array[start:stop]
+
+Stop is excluded.
+
+arr = np.array([10, 20, 30, 40, 50])
+
+print(arr[1:4])
+
+Result:
+[20 30 40]
+
+==================================================
+12. NEGATIVE SLICING
+==================================================
+
+arr = np.array([10, 20, 30, 40, 50])
+
+print(arr[-3:-1])
+
+Result:
+[30 40]
+
+==================================================
+13. STEP SLICING
+==================================================
+
+Syntax:
+array[start:stop:step]
+
+arr = np.array([0, 1, 2, 3, 4, 5, 6])
+
+print(arr[1:6:2])
+# [1 3 5]
+
+print(arr[::2])
+# [0 2 4 6]
+
+==================================================
+14. DATA TYPES
+==================================================
+
+Check type:
+
+arr = np.array([1, 2, 3])
+print(arr.dtype)
+
+Common NumPy type codes:
+i = integer
+u = unsigned integer
+f = float
+c = complex
+b = boolean
+S = string
+U = Unicode
+
+Exact integer dtype can depend on the platform.
+
+==================================================
+15. SPECIFY DATA TYPE
+==================================================
+
+arr = np.array([1, 2, 3], dtype="f")
+
+print(arr)
+print(arr.dtype)
+
+The dtype argument asks NumPy to store the values as a
+floating-point type.
+
+Another example:
+arr = np.array([1, 2, 3], dtype=np.int32)
+
+==================================================
+16. COPY VS VIEW
+==================================================
+
+COPY:
+arr = np.array([1, 2, 3])
+x = arr.copy()
+x[0] = 100
+
+print(arr)
+print(x)
+
+Original:
+[1 2 3]
+
+Copy:
+[100 2 3]
+
+VIEW:
+x = arr.view()
+x[0] = 100
+
+A view refers to the same underlying data, so changes can be
+visible through both arrays.
+
+Use copy() when you need an independent array.
+
+==================================================
+17. ARRAY SHAPE
+==================================================
+
+arr = np.array([[1, 2, 3], [4, 5, 6]])
+
+print(arr.shape)
+
+Result:
+(2, 3)
+
+Meaning:
+2 rows
+3 columns
+
+==================================================
+18. RESHAPE
+==================================================
+
+arr = np.array([1, 2, 3, 4, 5, 6])
+new_arr = arr.reshape(2, 3)
+
+print(new_arr)
+
+Result:
+[[1 2 3]
+ [4 5 6]]
+
+Why?
+The original has 6 values.
+2 x 3 also needs 6 values.
+
+==================================================
+19. FLATTEN
+==================================================
+
+arr = np.array([[1, 2, 3], [4, 5, 6]])
+flat = arr.flatten()
+
+print(flat)
+
+Result:
+[1 2 3 4 5 6]
+
+flatten() converts a multidimensional array to one dimension.
+
+==================================================
+20. ITERATING ARRAYS
+==================================================
+
+1-D:
+arr = np.array([10, 20, 30])
+
+for x in arr:
+    print(x)
+
+Output:
+10
+20
+30
+
+2-D:
+arr = np.array([[1, 2], [3, 4]])
+
+for row in arr:
+    print(row)
+
+To visit every value:
+for row in arr:
+    for x in row:
+        print(x)
+
+For nested arrays, np.nditer(arr) can also iterate element by
+element.
+
+==================================================
+21. JOINING ARRAYS
+==================================================
+
+a = np.array([1, 2, 3])
+b = np.array([4, 5, 6])
+
+c = np.concatenate((a, b))
+
+print(c)
+
+Result:
+[1 2 3 4 5 6]
+
+==================================================
+22. CONCATENATING 2-D ARRAYS
+==================================================
+
+a = np.array([[1, 2], [3, 4]])
+b = np.array([[5, 6], [7, 8]])
+
+print(np.concatenate((a, b), axis=0))
+
+axis=0 joins along rows.
+
+print(np.concatenate((a, b), axis=1))
+
+axis=1 joins along columns.
+
+==================================================
+23. STACKING ARRAYS
+==================================================
+
+a = np.array([1, 2, 3])
+b = np.array([4, 5, 6])
+
+print(np.stack((a, b), axis=0))
+
+stack() joins arrays along a new axis.
+
+Related:
+np.hstack()
+np.vstack()
+np.dstack()
+
+==================================================
+24. SPLITTING ARRAYS
+==================================================
+
+arr = np.array([1, 2, 3, 4, 5, 6])
+
+parts = np.array_split(arr, 3)
+
+print(parts)
+
+Conceptually:
+[1 2]
+[3 4]
+[5 6]
+
+==================================================
+25. SEARCHING ARRAYS
+==================================================
+
+where() returns indexes where a condition is true.
+
+arr = np.array([10, 20, 30, 40])
+
+print(np.where(arr == 30))
+
+This identifies the position of 30.
+
+Another example:
+print(np.where(arr % 2 == 0))
+
+This finds positions of even numbers.
+
+==================================================
+26. SORTING ARRAYS
+==================================================
+
+arr = np.array([3, 1, 5, 2, 4])
+
+print(np.sort(arr))
+
+Result:
+[1 2 3 4 5]
+
+Text can also be sorted:
+names = np.array(["Ravi", "Arun", "Priya"])
+print(np.sort(names))
+
+==================================================
+27. FILTERING ARRAYS
+==================================================
+
+arr = np.array([10, 20, 30, 40])
+
+filter_array = arr > 20
+
+print(filter_array)
+
+Result:
+[False False True True]
+
+Then:
+print(arr[filter_array])
+
+Result:
+[30 40]
+
+Direct version:
+print(arr[arr > 20])
+
+==================================================
+28. BOOLEAN FILTERING
+==================================================
+
+arr = np.array([10, 20, 30, 40, 50])
+
+print(arr[arr >= 30])
+
+Result:
+[30 40 50]
+
+The expression arr >= 30 creates a Boolean mask.
+True values are selected.
+
+==================================================
+29. RANDOM NUMBERS
+==================================================
+
+Modern NumPy code can use a Generator.
+
+import numpy as np
+
+rng = np.random.default_rng(42)
+print(rng.random())
+
+random() generates a floating-point value in [0, 1).
+
+The seed 42 makes this example reproducible.
+
+==================================================
+30. RANDOM INTEGERS
+==================================================
+
+rng = np.random.default_rng(42)
+
+print(rng.integers(1, 10))
+print(rng.integers(1, 10, size=5))
+
+1 is included and 10 is excluded.
+
+==================================================
+31. RANDOM DATA DISTRIBUTION
+==================================================
+
+A distribution describes how random values are spread.
+
+Example:
+rng = np.random.default_rng(42)
+data = rng.normal(size=5)
+print(data)
+
+The exact generated values depend on the random generator and seed.
+
+==================================================
+32. RANDOM PERMUTATION
+==================================================
+
+arr = np.array([1, 2, 3, 4, 5])
+
+rng = np.random.default_rng(42)
+print(rng.permutation(arr))
+
+permutation() returns a rearranged copy.
+
+shuffle() changes the array in place:
+rng.shuffle(arr)
+print(arr)
+
+==================================================
+33. NORMAL DISTRIBUTION
+==================================================
+
+A normal distribution is a bell-shaped distribution.
+
+rng = np.random.default_rng(42)
+
+data = rng.normal(
+    loc=0,
+    scale=1,
+    size=10
+)
+
+print(data)
+
+loc = mean
+scale = standard deviation
+size = number of samples
+
+==================================================
+34. BINOMIAL DISTRIBUTION
+==================================================
+
+It models the number of successes in a fixed number of
+independent trials.
+
+Example: 10 coin tosses.
+
+rng = np.random.default_rng(42)
+
+result = rng.binomial(
+    n=10,
+    p=0.5,
+    size=5
+)
+
+print(result)
+
+n = trials
+p = probability of success
+size = number of experiments
+
+==================================================
+35. POISSON DISTRIBUTION
+==================================================
+
+It can model counts of events occurring over a fixed interval
+when an average event rate is specified.
+
+rng = np.random.default_rng(42)
+
+result = rng.poisson(
+    lam=3,
+    size=5
+)
+
+print(result)
+
+lam is the expected average event count.
+
+==================================================
+36. UNIFORM DISTRIBUTION
+==================================================
+
+rng = np.random.default_rng(42)
+
+result = rng.uniform(
+    low=1,
+    high=10,
+    size=5
+)
+
+print(result)
+
+==================================================
+37. LOGISTIC DISTRIBUTION
+==================================================
+
+rng = np.random.default_rng(42)
+
+result = rng.logistic(
+    loc=0,
+    scale=1,
+    size=5
+)
+
+print(result)
+
+==================================================
+38. MULTINOMIAL DISTRIBUTION
+==================================================
+
+It extends the binomial idea to multiple possible categories.
+
+rng = np.random.default_rng(42)
+
+result = rng.multinomial(
+    n=10,
+    pvals=[0.2, 0.3, 0.5],
+    size=2
+)
+
+print(result)
+
+n = total trials
+pvals = probabilities of the categories
+size = number of experiments
+
+The probabilities must sum to 1.
+
+==================================================
+39. EXPONENTIAL DISTRIBUTION
+==================================================
+
+Often used in waiting-time models.
+
+rng = np.random.default_rng(42)
+
+result = rng.exponential(
+    scale=2,
+    size=5
+)
+
+print(result)
+
+==================================================
+40. CHI-SQUARE DISTRIBUTION
+==================================================
+
+Used in statistics and hypothesis testing.
+
+rng = np.random.default_rng(42)
+
+result = rng.chisquare(
+    df=2,
+    size=5
+)
+
+print(result)
+
+df means degrees of freedom.
+
+==================================================
+41. RAYLEIGH DISTRIBUTION
+==================================================
+
+Used in some physics, signal and engineering models.
+
+rng = np.random.default_rng(42)
+
+result = rng.rayleigh(
+    scale=1,
+    size=5
+)
+
+print(result)
+
+==================================================
+42. PARETO DISTRIBUTION
+==================================================
+
+A heavy-tailed distribution used in models where a relatively
+small number of cases can account for a large share of an outcome.
+
+rng = np.random.default_rng(42)
+
+result = rng.pareto(
+    a=2,
+    size=5
+)
+
+print(result)
+
+==================================================
+43. ZIPF DISTRIBUTION
+==================================================
+
+Zipf distribution models rank/frequency relationships.
+
+rng = np.random.default_rng(42)
+
+result = rng.zipf(
+    a=2,
+    size=5
+)
+
+print(result)
+
+==================================================
+44. WHAT IS A UFUNC?
+==================================================
+
+ufunc means Universal Function.
+
+A NumPy ufunc performs an operation element by element over arrays.
+
+arr = np.array([1, 4, 9])
+
+print(np.sqrt(arr))
+
+Each element is processed:
+sqrt(1) -> 1
+sqrt(4) -> 2
+sqrt(9) -> 3
+
+==================================================
+45. CREATE A CUSTOM UFUNC
+==================================================
+
+frompyfunc() can turn a Python function into a NumPy ufunc-style
+function.
+
+def add_five(x):
+    return x + 5
+
+my_ufunc = np.frompyfunc(add_five, 1, 1)
+
+arr = np.array([1, 2, 3])
+
+print(my_ufunc(arr))
+
+Result:
+[6 7 8]
+
+1 = number of input arguments
+1 = number of output values
+
+For normal numerical work, prefer built-in NumPy functions when
+they already provide the required operation.
+
+==================================================
+46. SIMPLE ARITHMETIC UFUNCS
+==================================================
+
+a = np.array([10, 20, 30])
+b = np.array([1, 2, 3])
+
+print(np.add(a, b))
+print(np.subtract(a, b))
+print(np.multiply(a, b))
+print(np.divide(a, b))
+
+Functions:
+add -> addition
+subtract -> subtraction
+multiply -> multiplication
+divide -> division
+
+==================================================
+47. ROUNDING DECIMALS
+==================================================
+
+arr = np.array([1.2345, 2.6789, 3.14159])
+
+print(np.around(arr, 2))
+
+Rounds to two decimal places.
+
+Related:
+np.floor()
+np.ceil()
+np.trunc()
+
+==================================================
+48. LOGS
+==================================================
+
+arr = np.array([1, 10, 100])
+
+print(np.log(arr))     # natural log
+print(np.log2(arr))    # base 2
+print(np.log10(arr))   # base 10
+
+Each function is applied element by element.
+
+==================================================
+49. SUMMATIONS
+==================================================
+
+arr = np.array([10, 20, 30])
+
+print(np.sum(arr))
+
+Result:
+60
+
+For a 2-D array:
+arr = np.array([[1, 2], [3, 4]])
+
+print(np.sum(arr))
+print(np.sum(arr, axis=0))
+print(np.sum(arr, axis=1))
+
+axis=0 reduces down the rows.
+axis=1 reduces across the columns.
+
+==================================================
+50. PRODUCTS
+==================================================
+
+arr = np.array([2, 3, 4])
+
+print(np.prod(arr))
+
+Result:
+24
+
+Because 2 * 3 * 4 = 24.
+
+==================================================
+51. DIFFERENCES
+==================================================
+
+arr = np.array([10, 15, 25, 40])
+
+print(np.diff(arr))
+
+Calculations:
+15 - 10 = 5
+25 - 15 = 10
+40 - 25 = 15
+
+Result:
+[5 10 15]
+
+==================================================
+52. LCM
+==================================================
+
+LCM = Least Common Multiple.
+
+print(np.lcm(4, 6))
+
+Result:
+12
+
+Because 12 is the smallest positive number divisible by both 4
+and 6.
+
+Array example:
+a = np.array([3, 4, 5])
+b = np.array([6, 8, 10])
+print(np.lcm(a, b))
+
+==================================================
+53. GCD
+==================================================
+
+GCD = Greatest Common Divisor.
+
+print(np.gcd(12, 18))
+
+Result:
+6
+
+Array example:
+a = np.array([12, 20, 30])
+b = np.array([18, 30, 45])
+print(np.gcd(a, b))
+
+==================================================
+54. TRIGONOMETRIC FUNCTIONS
+==================================================
+
+Common functions:
+np.sin()
+np.cos()
+np.tan()
+
+NumPy expects angles in radians.
+
+angles = np.array([0, np.pi/2, np.pi])
+
+print(np.sin(angles))
+
+Conceptually:
+sin(0) = 0
+sin(pi/2) = 1
+sin(pi) is approximately 0
+
+Degrees to radians:
+radians = np.deg2rad(90)
+print(np.sin(radians))
+
+==================================================
+55. HYPERBOLIC FUNCTIONS
+==================================================
+
+Functions:
+np.sinh()
+np.cosh()
+np.tanh()
+
+PROGRAM:
+arr = np.array([0, 1, 2])
+
+print(np.sinh(arr))
+print(np.cosh(arr))
+print(np.tanh(arr))
+
+==================================================
+56. SET OPERATIONS
+==================================================
+
+UNIQUE:
+arr = np.array([1, 2, 2, 3, 3, 3])
+print(np.unique(arr))
+
+INTERSECTION:
+a = np.array([1, 2, 3, 4])
+b = np.array([3, 4, 5, 6])
+print(np.intersect1d(a, b))
+
+UNION:
+print(np.union1d(a, b))
+
+DIFFERENCE:
+print(np.setdiff1d(a, b))
+
+SYMMETRIC DIFFERENCE:
+print(np.setxor1d(a, b))
+
+==================================================
+57. STATISTICS
+==================================================
+
+NumPy also provides common statistics functions.
+
+arr = np.array([10, 20, 30, 40, 50])
+
+print(np.mean(arr))
+print(np.median(arr))
+print(np.std(arr))
+print(np.var(arr))
+print(np.min(arr))
+print(np.max(arr))
+print(np.sum(arr))
+
+mean   -> average
+median -> middle value after ordering
+std    -> standard deviation
+var    -> variance
+min    -> smallest
+max    -> largest
+sum    -> total
+
+==================================================
+58. arange()
+==================================================
+
+Creates evenly spaced values using a start, stop and step.
+
+arr = np.arange(0, 10, 2)
+print(arr)
+
+Result:
+[0 2 4 6 8]
+
+The stop value 10 is excluded.
+
+==================================================
+59. linspace()
+==================================================
+
+Creates a specified number of evenly spaced values between
+two endpoints.
+
+arr = np.linspace(0, 10, 5)
+print(arr)
+
+Result:
+[0.  2.5 5.  7.5 10. ]
+
+Unlike arange(), linspace() commonly includes the endpoint.
+
+==================================================
+60. ZEROS AND ONES
+==================================================
+
+zeros():
+
+arr = np.zeros(5)
+print(arr)
+
+ones():
+
+arr = np.ones(5)
+print(arr)
+
+2-D:
+np.zeros((2, 3))
+np.ones((2, 3))
+
+These are useful for initializing arrays.
+
+==================================================
+61. COMPLETE BEGINNER PROGRAM
+==================================================
+
+import numpy as np
+
+marks = np.array([65, 72, 88, 91, 55, 79])
+
+print("Marks:", marks)
+print("First:", marks[0])
+print("Last:", marks[-1])
+print("Average:", np.mean(marks))
+print("Highest:", np.max(marks))
+print("Lowest:", np.min(marks))
+print("Above 70:", marks[marks > 70])
+
+matrix = marks.reshape(2, 3)
+print("Matrix:")
+print(matrix)
+
+STEP BY STEP:
+1. Create six marks.
+2. Access first mark with index 0.
+3. Access last mark with -1.
+4. Calculate mean.
+5. Find maximum.
+6. Find minimum.
+7. Filter marks greater than 70.
+8. Reshape six values into 2 x 3.
+
+==================================================
+62. NUMPY + PANDAS
+==================================================
+
+Pandas handles tabular data and NumPy handles numerical arrays.
+
+import pandas as pd
+import numpy as np
+
+data = {
+    "Name": ["Arun", "Priya", "Kumar"],
+    "Marks": [80, 90, 70]
+}
+
+df = pd.DataFrame(data)
+
+marks = np.array(df["Marks"])
+
+print("Marks:", marks)
+print("Average:", np.mean(marks))
+
+STEP BY STEP:
+1. Create a DataFrame with Pandas.
+2. Select the Marks column.
+3. Convert it to a NumPy array.
+4. Calculate the average with NumPy.
+
+==================================================
+63. COMMON MISTAKES
+==================================================
+
+Mistake 1: Forgetting import.
+
+Wrong:
+arr = np.array([1, 2, 3])
+
+Correct:
+import numpy as np
+
+Mistake 2: Invalid index.
+
+arr = np.array([10, 20])
+print(arr[5])
+
+This raises IndexError.
+
+Mistake 3: Invalid reshape.
+
+arr = np.array([1, 2, 3, 4, 5])
+arr.reshape(2, 3)
+
+2 x 3 requires 6 values, but only 5 exist.
+
+Mistake 4: Confusing list multiplication and array multiplication.
+
+[1, 2, 3] * 2
+-> [1, 2, 3, 1, 2, 3]
+
+np.array([1, 2, 3]) * 2
+-> [2 4 6]
+
+==================================================
+64. QUICK CHEAT SHEET
+==================================================
+
+IMPORT:
+import numpy as np
+
+ARRAY:
+np.array([1, 2, 3])
+
+CREATE:
+np.zeros(3)
+np.ones(3)
+np.arange(0, 10, 2)
+np.linspace(0, 10, 5)
+
+INSPECT:
+arr.ndim
+arr.shape
+arr.dtype
+arr.size
+
+INDEX:
+arr[0]
+arr[-1]
+arr[1:4]
+
+RESHAPE:
+arr.reshape(2, 3)
+arr.flatten()
+
+JOIN:
+np.concatenate((a, b))
+np.stack((a, b))
+np.hstack((a, b))
+np.vstack((a, b))
+
+SPLIT:
+np.array_split(arr, 3)
+
+SEARCH:
+np.where(condition)
+
+SORT:
+np.sort(arr)
+
+FILTER:
+arr[arr > 10]
+
+STATISTICS:
+np.mean(arr)
+np.median(arr)
+np.std(arr)
+np.var(arr)
+np.min(arr)
+np.max(arr)
+np.sum(arr)
+
+RANDOM:
+np.random.default_rng()
+rng.random()
+rng.integers()
+rng.normal()
+rng.binomial()
+rng.poisson()
+
+UFUNC:
+np.add()
+np.subtract()
+np.multiply()
+np.divide()
+np.sqrt()
+np.round()
+np.log()
+np.sum()
+np.prod()
+np.diff()
+np.lcm()
+np.gcd()
+np.sin()
+np.cos()
+np.tan()
+
+SET:
+np.unique()
+np.union1d()
+np.intersect1d()
+np.setdiff1d()
+np.setxor1d()
+
+==================================================
+65. INTERVIEW / EXAM QUESTIONS
+==================================================
+
+1. What is NumPy?
+2. What does NumPy stand for?
+3. Why is NumPy used?
+4. Who created NumPy?
+5. What is ndarray?
+6. How do you install NumPy?
+7. How do you import NumPy?
+8. Why is np used?
+9. How do you check the NumPy version?
+10. What is a 0-D array?
+11. What is a 1-D array?
+12. What is a 2-D array?
+13. What is a 3-D array?
+14. What does ndim mean?
+15. What does shape mean?
+16. What is indexing?
+17. What is negative indexing?
+18. What is slicing?
+19. Copy vs View?
+20. What is dtype?
+21. What does reshape() do?
+22. What does flatten() do?
+23. How do you iterate an array?
+24. What is concatenate()?
+25. What is stack()?
+26. What is array_split()?
+27. What does where() do?
+28. How do you sort an array?
+29. How do you filter an array?
+30. What is random data?
+31. What is permutation?
+32. What is normal distribution?
+33. What is binomial distribution?
+34. What is Poisson distribution?
+35. What is uniform distribution?
+36. What is a ufunc?
+37. What is frompyfunc()?
+38. What does np.sum() do?
+39. What does np.prod() do?
+40. What does np.diff() do?
+41. What is LCM?
+42. What is GCD?
+43. What are NumPy trigonometric functions?
+44. What are set operations?
+45. Why is NumPy important in Machine Learning?
+
+==================================================
+66. RECOMMENDED LEARNING ORDER
+==================================================
+
+1. Introduction
+2. Installation and import
+3. Arrays
+4. Dimensions
+5. Indexing
+6. Slicing
+7. Data types
+8. Copy vs view
+9. Shape
+10. Reshape
+11. Iteration
+12. Join and stack
+13. Split
+14. Search
+15. Sort
+16. Filter
+17. Random numbers
+18. Distributions
+19. ufuncs
+20. Statistics
+21. Practice programs
+22. NumPy + Pandas projects
+
+==================================================
+FINAL SUMMARY
+==================================================
+
+Remember NumPy as:
+
+CREATE
+  ->
+ACCESS
+  ->
+SLICE
+  ->
+RESHAPE
+  ->
+ITERATE
+  ->
+JOIN / SPLIT
+  ->
+SEARCH / SORT / FILTER
+  ->
+RANDOM / DISTRIBUTIONS
+  ->
+UFUNCS
+  ->
+BUILD PROJECTS
+
+NumPy is a foundation for Python data science and machine learning.
+The most important beginner concept is the ndarray and the ability
+to perform efficient operations over arrays.
+
+
+
+==================================================
+END OF NUMPY NOTES
+==================================================
